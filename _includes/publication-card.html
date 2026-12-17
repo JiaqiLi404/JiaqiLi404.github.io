@@ -26,8 +26,6 @@
         <span class="venue-badge{{ venue_class }}" title="{{ paper.venue | escape }}">{{ venue | escape }}{% if paper.date %} {{ paper.date | date: "%Y" }}{% endif %}</span>
       {% endif %}
       {% include publication-highlight.html highlight=paper.highlight %}
-      {% assign first_author = paper.authors | split: "," | first | strip %}
-      {% if first_author == site.author.name %}<span class="publication-card__role">First author</span>{% endif %}
     </div>
     <h{{ heading_level }} class="publication-card__title"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h{{ heading_level }}>
     {% if paper.authors %}<p class="publication-card__authors">{% include highlight-author-name.html authors=paper.authors compact=true %}</p>{% endif %}

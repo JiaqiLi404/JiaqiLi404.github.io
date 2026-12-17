@@ -1,7 +1,10 @@
 {% assign focus = include.direction %}
 <article class="focus-row" id="{{ focus.topic }}">
   <div class="focus-row__heading">
-    {% include focus-comparison.html topic=focus.topic task=focus.demo %}
+    <span class="focus-row__signal">
+      <span class="evidence-glyph evidence-glyph--{{ focus.topic }}" aria-hidden="true"></span>
+      {{ focus.topic | capitalize }}
+    </span>
     <h3>{{ focus.title | escape }}</h3>
     <div class="focus-row__links">
       {% for project in focus.projects %}
@@ -20,6 +23,7 @@
         </a>
       {% endfor %}
     </div>
+    {% include focus-comparison.html topic=focus.topic task=focus.demo %}
   </div>
   <div class="focus-row__body">
     {{ focus.overview | markdownify }}

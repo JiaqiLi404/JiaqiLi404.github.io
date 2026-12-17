@@ -1,13 +1,13 @@
 <details class="focus-comparison">
   <summary class="focus-comparison__toggle">
-    <span class="focus-row__signal">
-      <span class="evidence-glyph evidence-glyph--{{ include.topic }}" aria-hidden="true"></span>
-      {{ include.topic | capitalize }}
-    </span>
-    <span class="focus-comparison__play">
-      <span class="focus-comparison__indicator" aria-hidden="true"></span>
-      Demo<span class="sr-only">: {{ include.task | escape }}</span>
-    </span>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9.75" />
+      <path class="focus-comparison__play" d="M10 7.5 17 12l-7 4.5Z" fill="currentColor" stroke="none" />
+      <path class="focus-comparison__close" d="m8.5 8.5 7 7m0-7-7 7" stroke-linecap="round" />
+    </svg>
+    <span class="focus-comparison__play">Demo</span>
+    <span class="focus-comparison__close">Close</span>
+    <span class="sr-only">: {{ include.task | escape }}</span>
   </summary>
   <figure class="focus-comparison__panel">
     <strong class="focus-comparison__task">{{ include.task | escape }}</strong>
