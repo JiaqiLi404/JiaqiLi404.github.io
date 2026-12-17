@@ -40,7 +40,7 @@ redirect_from:
   Oct 2023 - May 2024  
   Advisors: Yi Yang, Zhitao Yin
 
-## Teaching and Invited Talks
+## Teaching & Talk
 
 <ul>
 {% for talk in site.teaching reversed %}
