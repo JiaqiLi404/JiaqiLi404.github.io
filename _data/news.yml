@@ -22,3 +22,8 @@
   date: "June 2026"
   title: "ECCV 2026 paper accepted"
   content: "<em>Keeping the Evidence Chain: Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding</em> is accepted to ECCV 2026."
+
+- index: 6
+  date: "Dec 2026"
+  title: "ICLR 2027 paper accepted"
+  content: "<em>RAAG: Training-Free Retrieval-Augmented Action Generation Guided by Gripper–Object Geometry from Successful Experience</em> has been accepted to ICLR 2027."

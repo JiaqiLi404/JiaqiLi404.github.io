@@ -38,13 +38,13 @@ layout: default
         {% endif %}
         
         {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+          <p>{{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | date: "%B %Y" }}</p>
         {% elsif page.venue and page.date %}
           <p>
             {% if page.venue == "Under review" %}
               <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }}
             {% else %}
-              Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }}
+              {% if page.accepted %}Accepted at{% else %}Published in{% endif %} <i>{{ page.venue }}</i>, {{ page.date | date: "%Y" }}
             {% endif %}
             <span class="show_paper_citations"{% if page.google_scholar_citation_id %} data="{{ page.google_scholar_citation_id }}"{% endif %} data-title="{{ page.title | escape }}"></span>
             {% include publication-highlight.html highlight=page.highlight %}

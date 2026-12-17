@@ -76,25 +76,26 @@
 
     const record = { row, details, panel: details.querySelector('figure'), transient: false };
     comparisons.set(row.id, record);
-    let waitingForMouse = false;
+    let previewOnMove = true;
 
-    row.addEventListener('pointerenter', event => {
-      waitingForMouse = event.pointerType === 'mouse';
-    });
+    // A scroll or an anchor jump can move a row under a stationary pointer.
     row.addEventListener('pointermove', event => {
-      if (!waitingForMouse || event.pointerType !== 'mouse' || (!event.movementX && !event.movementY)) return;
-      waitingForMouse = false;
-      if (details.open) return;
+      if (!previewOnMove || event.pointerType !== 'mouse' || details.open || event.target.closest('summary')) return;
+      previewOnMove = false;
       record.transient = true;
       details.open = true;
     });
     row.addEventListener('pointerleave', () => {
-      waitingForMouse = false;
+      previewOnMove = true;
       if (record.transient) details.open = false;
       record.transient = false;
     });
     details.querySelector('summary').addEventListener('click', () => {
+      previewOnMove = false;
       record.transient = false;
+    });
+    row.querySelector('.focus-row__links').addEventListener('click', event => {
+      if (event.target.closest('a')) details.open = false;
     });
     details.addEventListener('toggle', () => {
       if (details.open) {
@@ -147,10 +148,14 @@
   });
   window.addEventListener('scroll', schedulePlacement, { passive: true });
   window.addEventListener('resize', schedulePlacement);
+  document.addEventListener('click', event => {
+    if (active && !active.row.contains(event.target)) active.details.open = false;
+  });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     cancelJump();
-    if (active) active.details.open = false;
+    // Escape can arrive before the native toggle event updates active.
+    for (const { details } of comparisons.values()) details.open = false;
   });
 })();
 

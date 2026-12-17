@@ -1,0 +1,37 @@
+- topic: geometry
+  title: Robotics
+  demo: What guides a grasp when the scene changes?
+  overview: >-
+    When VLAs rely on **visual shortcuts**, even a slight change in color or texture can turn a reliable grasp into a complete miss.
+    We ground action generation in **3D geometry from point clouds** because it provides direct evidence of the physical constraints on robot–object interactions.
+  projects:
+    - name: RAAG
+      summary: >-
+        RAAG transfers the gripper–object alignment from successful demonstrations to similarly shaped objects in new scenes.
+        The VLA finds a reliable path without retraining.
+
+- topic: motion
+  title: Video Token Pruning
+  demo: When did the door open?
+  overview: >-
+    A video can generate thousands of tokens, and doubling that count quadruples the number of comparisons in full attention.
+    Pruning for visual salience alone cuts that cost but can erase the **motion cues** that mark an action’s start and end.
+  projects:
+    - name: SemVID
+      summary: >-
+        SemVID cuts redundancy while preserving motion and scene context.
+    - name: TEC
+      summary: >-
+        TEC stores details from pruned tokens in timestamps so streaming models can recall earlier events with less memory.
+
+- topic: modality
+  title: Video Understanding
+  demo: What did the person do?
+  overview: >-
+    Language can help VLMs distinguish similar actions, but when it overrides **visual evidence**,
+    they can predict actions that never happened.
+  projects:
+    - name: ActionVLM
+      summary: >-
+        ActionVLM estimates how much language improves on a vision-only prediction and **dynamically reweights the language signal** accordingly.
+        This helps identify actions and pinpoint when they start and end.

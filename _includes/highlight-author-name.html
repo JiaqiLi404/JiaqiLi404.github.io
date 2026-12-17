@@ -1,5 +1,21 @@
 {% assign author_text = include.authors | default: "" %}
 {% assign site_author_name = site.author.name | default: site.name | default: "" %}
+{% if include.compact and site_author_name != "" %}
+  {% assign author_names = author_text | split: "," %}
+  {% if author_names.size > 3 %}
+    {% for author_name in author_names limit: 3 %}
+      {% assign trimmed_name = author_name | strip %}
+      {% if trimmed_name == site_author_name %}
+        {% assign author_text = author_names | slice: 0, 3 | join: "," | append: ", et al." %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endif %}
+{% if include.sentence %}
+  {% assign last_character = author_text | slice: -1, 1 %}
+  {% unless last_character == "." %}{% assign author_text = author_text | append: "." %}{% endunless %}
+{% endif %}
 {% assign name_parts = site_author_name | split: " " %}
 {% assign highlighted_authors = author_text %}
 

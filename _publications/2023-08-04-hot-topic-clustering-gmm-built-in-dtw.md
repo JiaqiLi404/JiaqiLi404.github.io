@@ -3,6 +3,7 @@ title: "Hot Topic Clustering based on Gaussian Mixture Model built-in DTW"
 collection: publications
 permalink: /publication/gmm-dtw-hot-topic-clustering/
 order: 3
+show_on_cv: false
 excerpt: "A Gaussian mixture model with built-in DTW for clustering variable-length time-series without dimensional explosion."
 date: 2023-08-04
 venue: "IEEE International Conference on Pattern Recognition and Machine Learning (PRML)"

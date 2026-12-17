@@ -4,6 +4,7 @@ collection: publications
 permalink: /publication/doppler-prompting-stable-mmwave-pose-estimation/
 order: 6.5
 show_on_homepage: true
+homepage_summary: "PULSE uses Doppler signals to stabilize pose estimates only when the motion signal is reliable. This reduces jitter when tracking one or more people with radar."
 excerpt: "We improve mmWave human pose stability by treating Doppler as a confidence-gated motion prompt that selectively conditions spatial magnitude, reducing spurious motion artifacts and velocity error across single- and multi-person benchmarks."
 date: 2026-12-31
 venue: "International Conference on Machine Learning (ICML)"

@@ -3,7 +3,7 @@ title: "Person Parametric Physics-informed Representation for mmWave-based Human
 collection: publications
 permalink: /publication/person-parametric-physics-informed/
 order: 6
-show_on_homepage: true
+show_on_homepage: false
 excerpt: "This paper proposes a new input paradigm for mmWave-based human pose estimation, which models human as an Gaussian ensemble enriched with electromagnetic and kinematic parameters."
 date: 2026-12-31
 venue: "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT)"

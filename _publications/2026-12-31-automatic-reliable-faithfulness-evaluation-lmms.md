@@ -6,7 +6,10 @@ order: 2
 excerpt: "The first automatic faithfulness evaluation metric specifically designed for scientific image tasks."
 date: 2026-12-31
 venue: "Association for Computational Linguistics (ACL)"
+venue_short: "ACL"
 publication_group: "ACL"
+google_scholar_citation_id: "ru2ps-0AAAAJ:iH-uZ7U-co4C"
+paperurl: "https://aclanthology.org/2026.acl-long.2055.pdf"
 authors: "Guanghui Ye, Huan Zhao, Qin Zhu, Fengnan Li, Jiaqi Li, Yixian Shen, Zhonghao Ren, Zhihua Jiang"
 citation: 'Ye, G., Zhao, H., Zhu, Q., Li, F., Li, J., Shen, Y., Ren, Z., & Jiang, Z. (2026). &quot;Automatic and Reliable Faithfulness Evaluation for Scientific Text-to-Image Generation with LMMs.&quot; <i>Association for Computational Linguistics (ACL)</i>.'
 ---
