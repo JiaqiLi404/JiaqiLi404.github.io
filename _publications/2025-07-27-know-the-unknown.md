@@ -1,6 +1,7 @@
 ---
 title: "Know the Unknown: An Uncertainty-Sensitive Method for LLM Instruction Tuning"
 collection: publications
+research_area: "VLM"
 permalink: /publication/know-the-unknown/
 order: 7
 show_on_homepage: true

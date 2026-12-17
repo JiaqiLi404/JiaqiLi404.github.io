@@ -17,7 +17,12 @@ See more info at https://academicpages.github.io/
 
 ### Publications filter
 
-In `_publications`, set `publication_group` to the conference acronym (without a year) when adding an accepted paper. For example, use `ACL` for both ACL and ACL Findings, or `Others` for venues that should share that option. Leave the field out for papers that should only appear under **All publications**. The filter builds its options from the papers and sorts conference groups by paper count, then by their newest `date`.
+Set two independent fields in each paper's front matter in `_publications`:
+
+- `research_area`: `Embodied AI`, `VLM`, or `Others` (the default). This also applies to papers under review.
+- `publication_group`: the conference acronym without a year. Use `ACL` for both ACL and ACL Findings, or `Others` for grouped venues such as TCSVT and PRML. Omit this field to exclude a paper from conference options while keeping it searchable by research area.
+
+Both filters are built from the papers. Conference options are ordered by paper count, then newest `date`, with `Others` last. When both filters are active, only papers matching both are shown.
 
 ### Additional Tutorials
 

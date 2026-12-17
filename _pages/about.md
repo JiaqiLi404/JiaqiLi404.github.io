@@ -9,7 +9,7 @@ redirect_from:
 ---
 
 {% include base_path %}
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <section class="home-hero" aria-labelledby="research-statement">
   <div class="home-hero__text">
@@ -83,7 +83,6 @@ redirect_from:
       I am a PhD candidate in Computer Science at the <strong>University of Warwick</strong>, supervised by Prof. Yu Guan.
       Previously, I completed an MSc in Computer Science at <strong>The University of Hong Kong</strong> and a BSc in
       Information and Computing Science, with a minor in Computer Science and Technology.
-      I plan to visit <strong>Shanghai Jiao Tong University</strong> in March 2027 for a short research exchange with Hesheng Wang.
     </p>
   </section>
 
@@ -98,6 +97,12 @@ redirect_from:
         <span class="glance-num"><span id="total_papers">&mdash;</span></span>
         <span class="glance-label">Total Papers</span>
       </div>
+    </div>
+    <div class="glance-block">
+      <span class="glance-label">Research Exchange</span>
+      <ul class="glance-list">
+        <li><strong>Shanghai Jiao Tong University</strong><span>2027</span></li>
+      </ul>
     </div>
     <div class="glance-block">
       <span class="glance-label">Research Assistant</span>

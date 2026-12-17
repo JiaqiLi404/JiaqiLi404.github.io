@@ -1,6 +1,7 @@
 ---
 title: "Towards Mitigating Modality Bias in Vision-Language Models for Temporal Action Localization"
 collection: publications
+research_area: "VLM"
 permalink: /publication/towards-mitigating-modality-bias/
 order: 9
 show_on_homepage: true

@@ -11,14 +11,21 @@ author_profile: true
 
 {% assign sorted_publications = site.publications | sort: "order" | reverse %}
 <div id="publications-layout" class="publications-layout">
-  <aside id="publication-filter" class="publication-filter" aria-labelledby="publication-filter-title" hidden>
-    <h2 id="publication-filter-title" class="publication-filter__title">Filter by conference</h2>
-    <div class="publication-filter__buttons"></div>
+  <aside id="publication-filter" class="publication-filter" aria-label="Filter publications" hidden>
+    <div class="publication-filter__group">
+      <h2 id="area-title" class="publication-filter__title">Research area</h2>
+      <div id="area-filter" class="publication-filter__buttons" role="group" aria-labelledby="area-title"></div>
+    </div>
+    <div class="publication-filter__group">
+      <h2 id="conference-title" class="publication-filter__title">Conference</h2>
+      <div id="conference-filter" class="publication-filter__buttons" role="group" aria-labelledby="conference-title"></div>
+    </div>
   </aside>
   <div id="publication-results" class="publication-list">
+    <p id="publication-empty" role="status" hidden>No papers match both filters. Clear one or choose a different option.</p>
     {% for paper in sorted_publications %}
       {% include publication-card.html paper=paper heading_level=2 filterable=true %}
     {% endfor %}
   </div>
 </div>
-<script src="{{ '/assets/js/publication-filter.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/publication-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -1,6 +1,7 @@
 ---
 title: "Generating Multi-Modal Knowledge Clues as an Image: Towards Improving Image-Sequence Reasoning with Assisted Visual Input"
 collection: publications
+research_area: "VLM"
 permalink: /publication/generating-multimodal-knowledge-clues/
 order: 1
 excerpt: "Generates multimodal knowledge clues as an image to strengthen image-sequence reasoning with assisted visual input."

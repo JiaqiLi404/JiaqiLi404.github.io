@@ -53,7 +53,6 @@
 (() => {
   const comparisons = new Map();
   let active = null;
-  let pending = null;
   let placementFrame = 0;
 
   function positionPreview() {
@@ -70,92 +69,68 @@
     if (active && !placementFrame) placementFrame = requestAnimationFrame(positionPreview);
   }
 
+  function closeDemo() {
+    if (!active) return;
+    active.details.open = false;
+    active.details.removeAttribute('data-pinned');
+    active.row.classList.remove('focus-row--preview-above');
+    active = null;
+  }
+
+  function showDemo(record, pinned) {
+    if (active !== record) closeDemo();
+    active = record;
+    record.details.toggleAttribute('data-pinned', pinned);
+    record.details.open = true;
+    schedulePlacement();
+  }
+
   for (const row of document.querySelectorAll('.home-focus .focus-row')) {
     const details = row.querySelector('.focus-comparison');
     if (!details) continue;
 
-    const record = { row, details, panel: details.querySelector('figure'), transient: false };
+    const record = { row, details, panel: details.querySelector('figure') };
     comparisons.set(row.id, record);
     let previewOnMove = true;
 
     // A scroll or an anchor jump can move a row under a stationary pointer.
     row.addEventListener('pointermove', event => {
-      if (!previewOnMove || event.pointerType !== 'mouse' || details.open || event.target.closest('summary')) return;
+      if (active || !previewOnMove || event.pointerType !== 'mouse' || event.target.closest('summary')) return;
       previewOnMove = false;
-      record.transient = true;
-      details.open = true;
+      showDemo(record, false);
     });
     row.addEventListener('pointerleave', () => {
       previewOnMove = true;
-      if (record.transient) details.open = false;
-      record.transient = false;
+      if (active === record && !details.hasAttribute('data-pinned')) closeDemo();
     });
-    details.querySelector('summary').addEventListener('click', () => {
+    row.addEventListener('click', event => {
+      if (event.defaultPrevented || event.target.closest('a')) return;
       previewOnMove = false;
-      record.transient = false;
-    });
-    row.querySelector('.focus-row__links').addEventListener('click', event => {
-      if (event.target.closest('a')) details.open = false;
-    });
-    details.addEventListener('toggle', () => {
-      if (details.open) {
-        if (active && active !== record) active.details.open = false;
-        active = record;
-        schedulePlacement();
-      } else {
-        if (active === record) active = null;
-        row.classList.remove('focus-row--preview-above');
+      if (event.target.closest('summary')) {
+        // Handle the native toggle here so the same click cannot also pin it.
+        event.preventDefault();
+        if (details.open) return closeDemo();
       }
+      showDemo(record, true);
     });
   }
 
-  function showJumpPreview(record) {
-    record.transient = false;
-    record.details.open = true;
-  }
-
-  const arrival = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!pending || entry.target !== pending.row || !entry.isIntersecting) continue;
-      const record = pending;
-      cancelJump();
-      showJumpPreview(record);
-    }
-  }, { rootMargin: '-68px 0px -80px' }) : null;
-
-  function cancelJump() {
-    if (arrival && pending) arrival.unobserve(pending.row);
-    pending = null;
-  }
-
-  for (const link of document.querySelectorAll('.evidence-nav a[href^="#"]')) {
-    link.addEventListener('click', event => {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (link?.matches('.evidence-nav a[href^="#"]')) {
       const record = comparisons.get(link.hash.slice(1));
       if (!record || event.defaultPrevented || event.button !== 0 ||
         event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      cancelJump();
-      if (arrival) {
-        pending = record;
-        arrival.observe(record.row);
-      } else {
-        showJumpPreview(record);
-      }
-    });
-  }
-
-  window.addEventListener('hashchange', () => {
-    if (pending && window.location.hash !== `#${pending.row.id}`) cancelJump();
+      // Pin before the anchor scrolls past other rows under the pointer.
+      showDemo(record, true);
+    } else if (active && (link || !active.row.contains(event.target))) {
+      closeDemo();
+    }
   });
   window.addEventListener('scroll', schedulePlacement, { passive: true });
   window.addEventListener('resize', schedulePlacement);
-  document.addEventListener('click', event => {
-    if (active && !active.row.contains(event.target)) active.details.open = false;
-  });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    cancelJump();
-    // Escape can arrive before the native toggle event updates active.
-    for (const { details } of comparisons.values()) details.open = false;
+    if (event.key === 'Escape') closeDemo();
   });
 })();
 

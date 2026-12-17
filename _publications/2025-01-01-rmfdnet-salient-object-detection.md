@@ -1,6 +1,7 @@
 ---
 title: "RMFDNet: Redundant and Missing Feature Decoupling Network for Salient Object Detection"
 collection: publications
+research_area: "Others"
 permalink: /publication/rmfdnet-salient-object-detection/
 order: 4
 excerpt: "Decouples redundant and missing features through auxiliary decoders for more effective salient object detection."

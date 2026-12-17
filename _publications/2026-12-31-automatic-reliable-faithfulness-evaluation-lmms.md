@@ -1,6 +1,7 @@
 ---
 title: "Automatic and Reliable Faithfulness Evaluation for Scientific Text-to-Image Generation with LMMs"
 collection: publications
+research_area: "VLM"
 permalink: /publication/faithfulness-evaluation-lmms/
 order: 2
 excerpt: "The first automatic faithfulness evaluation metric specifically designed for scientific image tasks."

@@ -1,6 +1,7 @@
 ---
 title: "Doppler Prompting for Stable mmWave-based Human Pose Estimation"
 collection: publications
+research_area: "Others"
 permalink: /publication/doppler-prompting-stable-mmwave-pose-estimation/
 order: 6.5
 show_on_homepage: true

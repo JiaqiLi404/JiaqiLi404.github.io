@@ -1,6 +1,7 @@
 ---
 title: "Keeping the Evidence Chain: Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding"
 collection: publications
+research_area: "VLM"
 permalink: /publication/keeping-the-evidence-chain/
 order: 8
 show_on_homepage: true

@@ -1,6 +1,7 @@
 ---
 title: "Hot Topic Clustering based on Gaussian Mixture Model built-in DTW"
 collection: publications
+research_area: "Others"
 permalink: /publication/gmm-dtw-hot-topic-clustering/
 order: 3
 show_on_cv: false

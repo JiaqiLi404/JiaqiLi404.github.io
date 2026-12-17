@@ -1,6 +1,7 @@
 ---
 title: "Why Learn What Physics Already Knows? Realizing Agile mmWave-based Human Pose Estimation via Physics-Guided Preprocessing"
 collection: publications
+research_area: "Others"
 permalink: /publication/physics-guided-mmwave-pose-estimation/
 order: 5
 excerpt: "We propose a lightweight mmWave pose estimation framework that exploits physical priors to reduce parameters by 55.7%–88.9% while maintaining competitive accuracy and enabling real-time Raspberry Pi deployment."

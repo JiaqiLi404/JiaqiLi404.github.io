@@ -1,6 +1,7 @@
 ---
 title: "A Two-Stage Shape- and Motion-Aware Framework for mmWave-based Human Mesh Recovery"
 collection: publications
+research_area: "Others"
 permalink: /publication/mmwave-human-mesh-recovery/
 order: 4.5
 excerpt: "We separate body reflections from radar clutter, then combine body shape and motion across frames to recover a 3D human mesh."

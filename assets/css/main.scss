@@ -1052,6 +1052,10 @@ p.home-hero__affiliation {
     gap: 0.3rem;
 }
 
+.glance-block + .glance-block {
+    margin-top: 0.65rem;
+}
+
 .glance-list {
     display: grid;
     gap: 0.26rem;
@@ -1124,6 +1128,10 @@ p.home-hero__affiliation {
 
     &:has(.focus-comparison[open]) {
         z-index: 2;
+    }
+
+    .js &:not(:has(.focus-comparison[data-pinned])) {
+        cursor: pointer;
     }
 
     h3 {
@@ -1265,12 +1273,16 @@ p.home-hero__affiliation {
         inset-block-start: 100%;
         inset-inline-end: 0;
         margin: 0;
-        pointer-events: none;
         box-shadow: var(--custom-shadow);
 
         .focus-row--preview-above & {
             inset-block: auto 100%;
         }
+    }
+
+    // Hover previews must not block the next row. A pinned demo owns its clicks.
+    .focus-comparison:not([data-pinned]) .focus-comparison__panel {
+        pointer-events: none;
     }
 }
 
@@ -1644,6 +1656,7 @@ p.home-hero__affiliation {
 }
 
 .publication-filter[hidden],
+.publication-filter__group[hidden],
 .publication-card[hidden] {
     display: none;
 }
@@ -1662,18 +1675,37 @@ p.home-hero__affiliation {
     font: 700 0.85rem/1.35 var(--font-sans);
 }
 
-.publication-filter__buttons {
+.publication-filter__group + .publication-filter__group {
+    margin-top: 0.8rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--custom-border);
+}
+
+#area-filter {
+    --venue-tone-bg: var(--custom-accent-soft);
+    --venue-tone-text: var(--custom-accent);
     display: flex;
     flex-wrap: wrap;
+
+    button {
+        flex: 1 1 auto;
+        max-width: 10rem;
+    }
+}
+
+.publication-filter__buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
     gap: 0.4rem;
 }
 
 .publication-filter__button {
     display: inline-flex;
     align-items: center;
+    justify-content: space-between;
     gap: 0.24rem;
-    min-height: 2.3rem;
-    padding: 0.36rem 0.5rem;
+    min-height: 44px;
+    padding: 0.36rem 0.25rem 0.36rem 0.4rem;
     border: 1px solid transparent;
     border-radius: 4px;
     background: var(--venue-tone-bg, var(--custom-panel-bg));
@@ -1681,7 +1713,7 @@ p.home-hero__affiliation {
     font: 700 0.8rem/1.2 var(--font-sans);
     cursor: pointer;
 
-    &:hover {
+    &:hover, &:focus-visible {
         border-color: currentColor;
     }
 
@@ -1713,6 +1745,14 @@ p.home-hero__affiliation {
             top: calc(#{$masthead-height} + 1.5rem);
             grid-area: 1 / 2;
             margin-bottom: 0;
+        }
+
+        .publication-filter__buttons {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        #area-filter {
+            flex-direction: column;
         }
 
         .publication-list {

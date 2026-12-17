@@ -1,6 +1,7 @@
 ---
 title: "From Overhead to Memory: Consolidating Visual Evidence into Timestamps for Temporal-Aware Token Compression in Streaming Video LLMs"
 collection: publications
+research_area: "VLM"
 permalink: /publication/from-overhead-to-memory/
 order: 6.75
 project_name: "TEC"

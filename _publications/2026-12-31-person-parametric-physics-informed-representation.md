@@ -1,6 +1,7 @@
 ---
 title: "Person Parametric Physics-informed Representation for mmWave-based Human Pose Estimation"
 collection: publications
+research_area: "Others"
 permalink: /publication/person-parametric-physics-informed/
 order: 6
 show_on_homepage: false
