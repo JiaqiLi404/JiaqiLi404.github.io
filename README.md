@@ -24,6 +24,8 @@ Set two independent fields in each paper's front matter in `_publications`:
 
 Both filters are built from the papers. Conference options are ordered by paper count, then newest `date`, with `Others` last. When both filters are active, only papers matching both are shown.
 
+To link a project homepage, add `projecturl: "https://jiaqili404.github.io/TEC/semvid/"` alongside `paperurl` and `codeurl`. Omit it or leave it blank to hide the **Project** link.
+
 ### Additional Tutorials
 
 Additional tutorials for working with the Academic Pages template can be found at the following sites:

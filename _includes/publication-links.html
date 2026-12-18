@@ -1,0 +1,10 @@
+{% assign project_url = include.paper.projecturl | strip %}
+{% if include.paper.paperurl %}
+  <a href="{{ include.paper.paperurl | escape }}">Paper</a>
+{% else %}
+  <span class="show_paper_download show_paper_download--compact"{% if include.paper.google_scholar_citation_id %} data="{{ include.paper.google_scholar_citation_id }}"{% endif %} data-title="{{ include.paper.title | escape }}"></span>
+{% endif %}
+{% if project_url != "" %}<a href="{{ project_url | escape }}">Project</a>{% endif %}
+{% if include.paper.codeurl %}<a href="{{ include.paper.codeurl | escape }}">Code</a>{% endif %}
+{% if include.paper.slidesurl %}<a href="{{ include.paper.slidesurl | escape }}">Slides</a>{% endif %}
+{% if include.paper.bibtexurl %}<a href="{{ include.paper.bibtexurl | escape }}">BibTeX</a>{% endif %}

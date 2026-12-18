@@ -15,6 +15,7 @@ publication_group: "ECCV"
 google_scholar_citation_id: "ru2ps-0AAAAJ:R3hNpaxXUhUC"
 authors: "Jiaqi Li, Shuntian Zheng, Yixian Shen, Jia-Hong Huang, Xiaoman Lu, Minzhe Ni, Yu Guan"
 paperurl: "https://arxiv.org/pdf/2603.05663"
+projecturl: "https://jiaqili404.github.io/TEC/semvid/"
 codeurl: "https://github.com/JiaqiLi404/SemVID"
 citation: 'Li, J., Zheng, S., Shen, Y., et al. (2026). &quot;Keeping the Evidence Chain: Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding.&quot; <i>European Conference on Computer Vision (ECCV)</i>.'
 ---

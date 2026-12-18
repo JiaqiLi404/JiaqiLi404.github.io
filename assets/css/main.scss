@@ -553,6 +553,10 @@ a {
     padding-block-start: clamp(1.55rem, 3.35vw, 2.3rem);
 }
 
+.home-focus {
+    padding-block-end: clamp(1.55rem, 3.35vw, 2.3rem);
+}
+
 .home-focus > h2,
 .home-publications > .section-heading {
     margin-block-end: clamp(0.85rem, 2.1vw, 1.25rem);
@@ -1116,11 +1120,12 @@ p.home-hero__affiliation {
     position: relative;
     display: grid;
     align-items: start;
-    gap: 0.65rem;
-    padding: 1.25rem 0;
+    gap: 0.75rem;
+    padding: 1.15rem 0;
     scroll-margin-top: calc(#{$masthead-height} + 2.75rem);
 
-    &:first-of-type { padding-top: 0.35rem; }
+    &:first-of-type { padding-top: 0; }
+    &:last-of-type { padding-bottom: 0; }
 
     & + & {
         border-top: 1px solid var(--custom-border);
@@ -1148,7 +1153,7 @@ p.home-hero__affiliation {
         text-wrap: pretty;
     }
 
-    p + p { margin-top: 0.55rem; }
+    p + p { margin-top: 0.45rem; }
 }
 
 .focus-row__links {
@@ -1253,13 +1258,13 @@ p.home-hero__affiliation {
 // Only float the preview when there's room for two columns and a hover pointer.
 @media (min-width: #{$medium}) and (hover: hover) {
     .focus-row {
-        grid-template-columns: minmax(13.5rem, 25%) minmax(0, 1fr);
-        column-gap: clamp(1.1rem, 2.25vw, 1.7rem);
+        grid-template-columns: clamp(12rem, 22.5%, 13.5rem) minmax(0, 1fr);
+        column-gap: clamp(1.25rem, 2.5vw, 1.9rem);
     }
 
     .focus-row__heading {
         display: grid;
-        grid-template-columns: max-content 1fr;
+        grid-template-columns: 1fr auto;
         align-items: center;
         column-gap: 0.75rem;
 
@@ -1408,28 +1413,6 @@ p.home-hero__affiliation {
     @keyframes comparison-sitting {
         0%, 10%, 100% { opacity: 0; }
         18%, 88% { opacity: 1; }
-    }
-}
-
-.page__content .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.32rem 0.7rem;
-    margin: 0.45rem 0 0;
-    padding: 0;
-    list-style: none;
-
-    li {
-        margin: 0;
-        color: var(--custom-muted);
-        font-size: 0.77rem;
-        font-weight: 500;
-
-        &:not(:last-child)::after {
-            content: "·";
-            margin-left: 0.7rem;
-            color: var(--custom-border-strong);
-        }
     }
 }
 

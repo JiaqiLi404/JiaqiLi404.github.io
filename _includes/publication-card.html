@@ -37,14 +37,7 @@
     {% if paper.authors %}<p class="publication-card__authors">{% include highlight-author-name.html authors=paper.authors compact=true %}</p>{% endif %}
     {% if summary %}<p class="publication-card__excerpt">{{ summary | markdownify | strip_html }}</p>{% endif %}
     <div class="publication-card__links">
-      {% if paper.paperurl %}
-        <a href="{{ paper.paperurl }}">Paper</a>
-      {% else %}
-        <span class="show_paper_download show_paper_download--compact"{% if paper.google_scholar_citation_id %} data="{{ paper.google_scholar_citation_id }}"{% endif %} data-title="{{ paper.title | escape }}"></span>
-      {% endif %}
-      {% if paper.codeurl %}<a href="{{ paper.codeurl }}">Code</a>{% endif %}
-      {% if paper.slidesurl %}<a href="{{ paper.slidesurl }}">Slides</a>{% endif %}
-      {% if paper.bibtexurl %}<a href="{{ paper.bibtexurl }}">BibTeX</a>{% endif %}
+      {% include publication-links.html paper=paper %}
       <span class="show_paper_citations"{% if paper.google_scholar_citation_id %} data="{{ paper.google_scholar_citation_id }}"{% endif %} data-title="{{ paper.title | escape }}"></span>
     </div>
   </div>

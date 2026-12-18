@@ -54,14 +54,6 @@ redirect_from:
   {% for direction in site.data.research %}
     {% include focus-paper.html direction=direction %}
   {% endfor %}
-  <ul class="tag-row" aria-label="Research keywords">
-    <li>Trustworthy AI</li>
-    <li>Evidence Grounding</li>
-    <li>VLMs &amp; VLAs</li>
-    <li>Geometric Reasoning</li>
-    <li>Video Token Pruning</li>
-    <li>Modality Bias</li>
-  </ul>
 </section>
 
 <section class="home-card home-publications" id="selected-publications">

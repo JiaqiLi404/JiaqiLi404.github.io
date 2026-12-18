@@ -66,14 +66,7 @@
     
     {% if post.collection == 'publications' %}
       <p class="publication-resource-links">
-        {% if post.paperurl %}
-          <a href="{{ post.paperurl }}">Download Paper</a>
-        {% else %}
-          <span class="show_paper_download"{% if post.google_scholar_citation_id %} data="{{ post.google_scholar_citation_id }}"{% endif %} data-title="{{ post.title | escape }}"></span>
-        {% endif %}
-        {% if post.codeurl %}<a href="{{ post.codeurl }}">Code Repository</a>{% endif %}
-        {% if post.slidesurl %}<a href="{{ post.slidesurl }}">Download Slides</a>{% endif %}
-        {% if post.bibtexurl %}<a href="{{ post.bibtexurl }}">Download Bibtex</a>{% endif %}
+        {% include publication-links.html paper=post %}
       </p>
     {% elsif post.paperurl and post.bibtexurl %}
       <p><a href="{{ post.paperurl }}">Download Paper</a> | <a href="{{ post.bibtexurl }}">Download Bibtex</a></p>
