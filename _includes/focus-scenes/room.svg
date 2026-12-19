@@ -1,0 +1,35 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="scene-plant">
+      <path d="M0 0q-28-6-27-37Q1-31 0 0M1 0q-10-49 24-56Q32-24 1 0" fill="#4dab92"/>
+      <path d="M0 0q-22-64 0-79Q19-48 0 0M2 0q3-24 29-27Q26-4 2 0" fill="#90d9ad"/>
+      <path d="M-18-4h36l-4 34h-28Z" fill="#e8ae84"/>
+    </g>
+    <g id="scene-room">
+      <rect width="110" height="140" rx="5" fill="#335368"/>
+      <path d="M0 109h110v28H0z" fill="#21394c"/>
+      <path d="M0 109h110" stroke="#88a7ac" stroke-width="3"/>
+      <path d="M34 110V20h63v90" stroke="#aec0c5" stroke-width="5" fill="#ffe1a1"/>
+      <use href="#scene-plant" transform="translate(16 94) scale(.49)"/>
+    </g>
+    <g id="door-shut">
+      <use href="#scene-room"/>
+      <path d="M36 23h59v88H36z" fill="#397788"/>
+      <path d="M44 32h43v70H44z" stroke="#5b9eaa" stroke-width="3"/>
+      <circle cx="84" cy="70" r="4" fill="#fff0c7"/>
+    </g>
+    <g id="door-moving">
+      <use href="#scene-room"/>
+      <path d="M38 110h57l-14 17H0z" fill="#f9cf8d" opacity=".48"/>
+      <path d="M36 23l38 8v72l-38 8Z" fill="#397788"/>
+      <path d="M42 33l26 5v58l-26 5Z" stroke="#5b9eaa" stroke-width="3"/>
+      <circle cx="64" cy="70" r="4" fill="#fff0c7"/>
+    </g>
+    <g id="door-open">
+      <use href="#scene-room"/>
+      <path d="M38 110h57l12 27H0v-9z" fill="#f9cf8d" opacity=".6"/>
+      <path d="M36 23l12 15v56l-12 17Z" fill="#255c6e"/>
+      <circle cx="47" cy="70" r="3" fill="#fff0c7"/>
+    </g>
+  </defs>
+</svg>

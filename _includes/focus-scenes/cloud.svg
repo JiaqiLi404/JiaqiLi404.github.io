@@ -1,0 +1,58 @@
+<defs>
+  <pattern id="cloud-stripe" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <path fill="#76d3ea" d="M0 0h24v24H0z"/>
+    <path fill="#3076ad" d="M0 0h12v24H0z"/>
+  </pattern>
+  <linearGradient id="cloud-glass">
+    <stop stop-color="#141e27" stop-opacity=".5"/>
+    <stop offset=".28" stop-color="#fff" stop-opacity=".32"/>
+    <stop offset=".55" stop-color="#fff" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#101e2b" stop-opacity=".6"/>
+  </linearGradient>
+  <pattern id="cloud-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <circle cx="10" cy="10" r="1.2" fill="#abc3ce" opacity=".25"/>
+  </pattern>
+  <path id="can-body" d="M-53 102v124a53 15 0 0 0 106 0V102Z"/>
+  <path id="cloud-finger" d="M-12 0v27l-53 26v78h11V59l54-27V0" fill="#bdcdd9" stroke="#eff7fe" stroke-width="2"/>
+</defs>
+<path fill="url(#cloud-grid)" d="M0 0h640v320H0z"/>
+<g stroke="#40515f">
+  <ellipse cx="159" cy="226" rx="110" ry="32"/>
+  <ellipse cx="481" cy="226" rx="110" ry="32"/>
+</g>
+<g transform="translate(159 0)">
+  <use href="#can-body" fill="#f38c62"/>
+  <use href="#can-body" class="cloud-pattern" fill="url(#cloud-stripe)" opacity=".9"/>
+  <use href="#can-body" fill="url(#cloud-glass)"/>
+  <ellipse cy="102" rx="53" ry="15" fill="#adbdc9" stroke="#f5f1df" stroke-width="3"/>
+  <ellipse cx="-12" cy="101" rx="12" ry="5" stroke="#516578" stroke-width="4"/>
+  <path d="M-52 222a52 15 0 0 0 104 0" stroke="#d2dfe4" stroke-width="6"/>
+  <path class="cloud-scan" d="M-86 108H86" stroke="#fff8df" stroke-width="3"/>
+</g>
+<path d="M286 160h62l-11-11m11 11-11 11" stroke="#f2ab91" stroke-linecap="round" stroke-width="4"/>
+<g transform="translate(481 0)">
+  <g class="cloud-points" stroke="#87e2d2" stroke-width="3.2" stroke-linecap="round" stroke-dasharray=".2 7.6">
+    {% for i in (0..15) %}
+      <ellipse cy="{{ i | times: 8 | plus: 103 }}" rx="53" ry="15" stroke-dashoffset="{{ i | modulo: 2 | times: 4 }}"/>
+    {% endfor %}
+    <ellipse cy="103" rx="39" ry="11"/>
+    <ellipse cy="103" rx="25" ry="7"/>
+    <ellipse cy="103" rx="11" ry="3"/>
+    <g fill="#ffb796" stroke="#ffb796" stroke-dasharray="none">
+      <circle cx="-53" cy="160" r="5"/><circle cx="53" cy="160" r="5"/>
+    </g>
+  </g>
+  <g class="cloud-grip">
+    <path d="M0-50v90" stroke="#8ba1b5" stroke-width="27"/>
+    <g transform="translate(0 36)">
+      <use class="cloud-jaw" href="#cloud-finger"/>
+      <g transform="scale(-1 1)"><use class="cloud-jaw" href="#cloud-finger"/></g>
+      <rect x="-28" y="-10" width="56" height="35" rx="6" fill="#4d6578" stroke="#a7becc" stroke-width="2"/>
+      <circle cy="7" r="6" fill="#a6e6c7"/>
+    </g>
+  </g>
+</g>
+<g class="art-label">
+  <text x="159" y="295">Color &amp; texture</text>
+  <text x="481" y="295" fill="#96e7d6">Shape &amp; position</text>
+</g>

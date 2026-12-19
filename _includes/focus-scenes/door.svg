@@ -1,0 +1,83 @@
+{% case include.scene %}
+{% when 'gap' %}
+  <text class="art-label" x="320" y="40">Keeping only the endpoints</text>
+  <g transform="translate(0 65)">
+    <use href="#door-shut" x="25"/>
+    <use href="#door-open" x="505"/>
+    <g class="door-prune" opacity=".15">
+      <use href="#door-shut" x="145"/>
+      <use href="#door-moving" x="265"/>
+      <use href="#door-open" x="385"/>
+    </g>
+    <g class="door-lost">
+      <circle cx="320" cy="70" r="33" fill="#192632" stroke="#ffb397" stroke-width="2"/>
+      <text x="320" y="84" fill="#ffb397" font-size="42">?</text>
+    </g>
+  </g>
+  <path d="M80 238H560" stroke="#ffb397" stroke-width="3" stroke-dasharray="5 9"/>
+  <g fill="#ffb397">
+    <circle cx="80" cy="238" r="6"/><circle cx="560" cy="238" r="6"/>
+  </g>
+  <g class="art-label">
+    <text x="80" y="284">0s</text>
+    <text class="door-lost" x="320" y="284" fill="#ffb397">12-second gap</text>
+    <text x="560" y="284">12s</text>
+  </g>
+{% when 'motion' %}
+  <defs>
+    <pattern id="semvid-tile" width="22" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 0H22V20H0z" stroke="#101e2b" stroke-width="1" opacity=".8"/>
+    </pattern>
+    <g id="semvid-grid">
+      <path d="M0 0h110v140H0z" fill="url(#semvid-tile)"/>
+      <path d="M44 20h22v20H44ZM0 80h22v20H0Z" stroke="#b1f9dd" stroke-width="2"/>
+    </g>
+  </defs>
+  <text class="art-label" x="320" y="39">Tracking the door across frames</text>
+  <g transform="translate(59 58) scale(1.2)">
+    <use href="#door-shut"/><use href="#semvid-grid"/>
+    <path class="door-patch" d="M66 60h22v20H66Z"/>
+  </g>
+  <g transform="translate(254 58) scale(1.2)">
+    <use href="#door-moving"/><use href="#semvid-grid"/>
+    <path class="door-patch" d="M44 60h22v20H44Z"/>
+  </g>
+  <g transform="translate(449 58) scale(1.2)">
+    <use href="#door-open"/><use href="#semvid-grid"/>
+    <path class="door-patch" d="M44 60h22v20H44Z"/>
+  </g>
+  <path class="door-trace" d="M151 142H515" stroke="#ffc978" stroke-width="3" pathLength="1"/>
+  <g fill="#fff0ab">
+    <circle cx="151" cy="142" r="5"/><circle cx="320" cy="142" r="5"/><circle cx="515" cy="142" r="5"/>
+  </g>
+  <path d="M125 254H515" stroke="#4d6477" stroke-width="3"/>
+  <path class="door-trace" d="M125 254H515" stroke="#74e3ec" stroke-width="4" pathLength="1"/>
+  <circle class="door-time" cx="515" cy="254" r="7" fill="#74e3ec"/>
+  <g class="art-label">
+    <text x="125" y="295">7s</text><text x="320" y="295">7.5s</text><text x="515" y="295">8s</text>
+  </g>
+{% when 'memory' %}
+  <g class="art-label">
+    <text x="110" y="51">Video frame</text>
+    <text x="319" y="51" fill="#7fd6e2">Timestamp</text>
+    <text x="530" y="51">Later query</text>
+  </g>
+  <g class="memory-frame" opacity=".35">
+    <use href="#door-open" transform="translate(44 77) scale(1.2)"/>
+  </g>
+  <path d="M176 162H460m-11-11 11 11-11 11" stroke="#7399aa" stroke-width="3"/>
+  <g class="memory-tokens">
+    <rect x="77" y="106" width="26" height="26" rx="3" fill="#88e1e9"/>
+    <rect x="105" y="134" width="26" height="26" rx="3" fill="#ffd78b"/>
+    <rect x="77" y="162" width="26" height="26" rx="3" fill="#88e1e9"/>
+    <rect x="105" y="190" width="26" height="26" rx="3" fill="#ffd78b"/>
+  </g>
+  <rect x="258" y="122" width="122" height="80" rx="16" fill="#173044" stroke="#80dce2" stroke-width="3"/>
+  <rect class="memory-fill" x="258" y="122" width="122" height="80" rx="16" fill="#136772"/>
+  <text x="319" y="173" font-size="35" fill="#ecffff">8s</text>
+  <g class="art-label">
+    <text x="530" y="129">Door</text><text x="530" y="160">at 8s?</text>
+    <text class="memory-recall" x="530" y="211" fill="#a6e6c7" font-size="33">Open</text>
+    <text class="memory-recall" x="320" y="291" fill="#7fd6e2">Tokens dropped, evidence retained</text>
+  </g>
+{% endcase %}

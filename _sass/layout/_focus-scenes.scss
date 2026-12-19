@@ -1,0 +1,167 @@
+// Illustrations are self-contained. The default poses also tell the story in a still frame.
+.focus-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    font: 700 26px var(--font-sans);
+    text-anchor: middle;
+
+    .art-label { fill: #edf2f2; }
+
+    .door-patch {
+        stroke: #ffd477;
+        stroke-width: 2.5;
+        fill: #ffbe49;
+        fill-opacity: 0.5;
+    }
+
+    .memory-tokens { opacity: 0; transform-origin: 104px 161px; }
+    .action-thigh { transform: rotate(-90deg); transform-origin: 194px 184px; }
+    .action-torso { transform: translate(-48px, 48px); transform-origin: 194px 136px; }
+    .action-weight { transform-origin: 348px 130px; }
+}
+
+// Each visible page plays twice in its nine seconds. Off-screen slides do no animation work.
+.focus-deck[data-playing] .is-current { --scene-state: running; }
+
+.focus-slide[data-started] .focus-art {
+    @each $part in cloud-pattern, cloud-scan, cloud-grip, cloud-jaw, cloud-points,
+        grasp-source, grasp-match, grasp-arrow, grasp-target, grasp-align, grasp-lift,
+        door-prune, door-lost, door-trace, door-time,
+        memory-frame, memory-tokens, memory-fill, memory-recall,
+        action-thigh, action-torso, action-progress, action-answer, action-weight {
+        .#{$part} {
+            animation: #{$part} 4.5s ease-in-out infinite;
+            animation-play-state: var(--scene-state, paused);
+        }
+    }
+
+    .action-progress { animation-timing-function: linear; }
+}
+
+@keyframes cloud-pattern {
+    0%, 20%, 100% { opacity: 0; }
+    35%, 84% { opacity: 1; }
+}
+
+@keyframes cloud-scan {
+    0%, 10%, 47%, 100% { opacity: 0; }
+    12%, 42% { opacity: 0.8; }
+    0%, 10% { transform: translateY(-20px); }
+    45%, 100% { transform: translateY(135px); }
+}
+
+@keyframes cloud-grip {
+    0%, 16%, 100% { transform: translateY(-82px); }
+    38%, 52%, 83%, 88% { transform: none; }
+    65%, 72% { transform: translateY(-46px); }
+}
+
+@keyframes cloud-jaw {
+    0%, 38%, 90%, 100% { transform: translateX(-22px); }
+    49%, 83% { transform: none; }
+}
+
+@keyframes cloud-points {
+    0%, 52%, 83%, 100% { transform: none; }
+    65%, 72% { transform: translateY(-46px); }
+}
+
+@keyframes grasp-source {
+    0%, 100% { transform: translateY(-88px) scaleX(1.23); }
+    15%, 88% { transform: none; }
+}
+
+@keyframes grasp-match {
+    0%, 13%, 98%, 100% { opacity: 0; }
+    20%, 89% { opacity: 1; }
+}
+
+@keyframes grasp-arrow {
+    0%, 20% { opacity: 0; transform: translateX(-28px); }
+    38%, 88% { opacity: 1; transform: none; }
+    98%, 100% { opacity: 0; }
+}
+
+@keyframes grasp-align {
+    0%, 36%, 98%, 100% { opacity: 0; }
+    43%, 89% { opacity: 1; }
+}
+
+@keyframes grasp-target {
+    0%, 40%, 100% { transform: translateY(-115px) scaleX(1.25); }
+    59%, 89% { transform: none; }
+}
+
+@keyframes grasp-lift {
+    0%, 60%, 89%, 100% { transform: none; }
+    70%, 80% { transform: translateY(-44px); }
+}
+
+@keyframes door-prune {
+    0%, 25%, 100% { opacity: 1; }
+    42%, 91% { opacity: 0.15; }
+}
+
+@keyframes door-lost {
+    0%, 30%, 100% { opacity: 0; }
+    45%, 90% { opacity: 1; }
+}
+
+@keyframes door-trace {
+    0%, 12% { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    75%, 100% { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes door-time {
+    0%, 12% { transform: translateX(-390px); }
+    75%, 100% { transform: none; }
+}
+
+@keyframes memory-frame {
+    0%, 40%, 100% { opacity: 1; }
+    55%, 92% { opacity: 0.25; }
+}
+
+@keyframes memory-tokens {
+    0%, 50%, 100% { opacity: 0; }
+    12%, 43% { opacity: 1; }
+    0%, 20% { transform: none; }
+    50%, 100% { transform: translateX(213px) scale(0.24); }
+}
+
+@keyframes memory-fill {
+    0%, 35%, 100% { opacity: 0; }
+    52%, 94% { opacity: 1; }
+}
+
+@keyframes memory-recall {
+    0%, 56%, 100% { opacity: 0; }
+    68%, 92% { opacity: 1; }
+}
+
+@keyframes action-thigh {
+    0%, 26% { transform: none; }
+    61%, 100% { transform: rotate(-90deg); }
+}
+
+@keyframes action-torso {
+    0%, 26% { transform: none; }
+    43% { transform: translate(-34px, 14px) rotate(15deg); }
+    61%, 100% { transform: translate(-48px, 48px); }
+}
+
+@keyframes action-progress {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes action-answer {
+    0%, 53% { opacity: 0; }
+    65%, 100% { opacity: 1; }
+}
+
+@keyframes action-weight {
+    0%, 26% { transform: scaleX(0.6); }
+    59%, 100% { transform: scaleX(1); }
+}

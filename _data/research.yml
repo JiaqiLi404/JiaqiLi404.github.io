@@ -1,36 +1,77 @@
 - topic: geometry
   title: Robotics
-  demo: What guides a grasp when the scene changes?
-  overview: >-
-    When VLAs rely on **visual shortcuts**, even slight changes in color or texture can make them miss the object entirely.
-    We ground action generation in **3D geometry from point clouds** because an object’s shape and position constrain how the gripper can move.
-  projects:
-    - name: RAAG
-      summary: >-
-        RAAG transfers gripper–object alignment from successful demonstrations to similarly shaped objects in new scenes.
-        The VLA finds a reliable path without retraining.
+  slides:
+    - scene: failures
+      label: Challenge
+      title: VLAs struggle to generalize
+      text: >-
+        A new texture or object position can expose a VLA’s reliance on visual shortcuts.
+        In our ManiSkill3 tests under unfamiliar conditions, OpenVLA-OFT failed about three in four trials.
+      video_labels: [New texture, New position]
+      description: OpenVLA-OFT pushes the can away on a new surface and moves to the plate empty-handed when the pipe is in an unfamiliar position.
+      projects: [RAAG]
+    - scene: cloud
+      label: Motivation
+      title: We use geometry to generalize
+      text: >-
+        We keep only the 3D coordinates of a point cloud. This removes distracting color and texture cues
+        while preserving the object’s shape and position, which determine where the gripper can close.
+      description: The cylinder changes color and texture. Its point cloud preserves the same shape and position, so the gripper can grasp it at the same contact points.
+      projects: [RAAG]
+    - scene: transfer
+      label: RAAG
+      title: Generalizing to unseen objects
+      text: >-
+        RAAG retrieves the gripper–object geometry of a successful demonstration from memory.
+        A VLA can then transfer a grasp from a pipe to a similarly shaped plant pot it has never seen, without retraining.
+      illustration: true
+      description: A schematic shows the gripper’s contact points on a pipe. The robot adapts the same alignment to lift an unseen plant pot with a similar shape.
+      projects: [RAAG]
 
 - topic: motion
   title: Video Token Pruning
-  demo: When did the door open?
-  overview: >-
-    A single video can generate thousands of tokens, and full attention compares every pair.
-    Pruning by visual salience alone saves computation but can erase the **motion cues** that mark an action’s start and end.
-  projects:
-    - name: SemVID
-      summary: >-
-        SemVID removes redundant tokens while preserving motion and scene context.
-    - name: TEC
-      summary: >-
-        TEC stores details from pruned tokens in timestamps so streaming models can recall earlier events with less memory.
+  slides:
+    - scene: gap
+      label: Challenge
+      title: Pruning can hide subtle motion cues
+      text: >-
+        A single video can generate thousands of tokens. Keeping only the most visually striking ones
+        can erase small changes between frames that reveal what moved, when and for how long.
+      description: Five frames show a door opening. Keeping only the first and last leaves a twelve-second gap.
+      projects: [SemVID, TEC]
+    - scene: motion
+      label: SemVID
+      title: Keep the moment of change
+      text: >-
+        SemVID preserves motion, objects and scene context across frames.
+        A model can pinpoint when an action happens while processing far fewer tokens, without retraining.
+      description: Selected patches track the door as it moves between 7 and 8 seconds, retaining the timing of the action.
+      projects: [SemVID]
+    - scene: memory
+      label: TEC
+      title: Give timestamps a memory
+      text: >-
+        Once a streaming model drops a visual token, it can lose the detail needed to answer a later question.
+        TEC saves that evidence in the timestamp tokens the model already uses.
+      description: Visual details of the open door flow into the timestamp at 8 seconds. The model can recall them later even after pruning the visual tokens.
+      projects: [TEC]
 
 - topic: modality
   title: Video Understanding
-  demo: What did the person do?
-  overview: >-
-    Language can help VLMs distinguish similar actions, but when it overrides **visual evidence**,
-    they can predict actions that never happened.
-  projects:
-    - name: ActionVLM
-      summary: >-
-        ActionVLM **reweights language cues** based on how much they improve a vision-only prediction of what happened and when.
+  slides:
+    - scene: bias
+      label: Challenge
+      title: When words override the video
+      text: >-
+        A VLM can predict what sounds likely instead of what happened.
+        Sitting down and standing up involve the same person and chair. Only the direction of motion tells them apart.
+      description: A person sits in a chair, contradicting the language-based prediction that they stand up.
+      projects: [ActionVLM]
+    - scene: weighting
+      label: ActionVLM
+      title: Let visual evidence lead
+      text: >-
+        ActionVLM starts with vision alone, then reweights language by how much it improves that prediction.
+        This helps identify both the action and when it happens.
+      description: Language receives less weight when it conflicts with the visible motion. The model identifies the interval in which the person sits down.
+      projects: [ActionVLM]

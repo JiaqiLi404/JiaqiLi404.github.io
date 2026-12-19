@@ -1,0 +1,82 @@
+<section class="home-card home-focus" aria-labelledby="research-focus" aria-roledescription="carousel">
+  <div class="focus-header">
+    <h2 id="research-focus">Research Focus</h2>
+    <div class="focus-controls" role="group" aria-label="Slide controls">
+      <button type="button" class="focus-prev" aria-label="Previous slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="focus-next" aria-label="Next slide">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="focus-topics" role="group" aria-label="Research directions">
+    {% for direction in site.data.research %}
+      <div class="focus-topic" data-topic="{{ direction.topic }}" role="group" aria-label="{{ direction.title }}">
+        <button type="button" class="focus-topic__name" aria-pressed="{{ forloop.first }}" aria-controls="focus-stage">
+          <span class="evidence-glyph evidence-glyph--{{ direction.topic }}" aria-hidden="true"></span>
+          {{ direction.title }}
+        </button>
+        <div class="focus-steps">
+          {% for slide in direction.slides %}
+            <button type="button" aria-controls="focus-stage" aria-label="{{ direction.title }}, {{ slide.label }}: {{ slide.title | escape }}">
+              {{ slide.label }}<span aria-hidden="true"></span>
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="focus-deck">
+    {% include focus-scenes/room.svg %}
+    <div class="focus-stage" id="focus-stage">
+      {% for direction in site.data.research %}
+        {% for slide in direction.slides %}
+          <article class="focus-slide" data-topic="{{ direction.topic }}" {% if forloop.first %}id="{{ direction.topic }}"{% endif %}
+            aria-roledescription="slide" aria-label="{{ direction.title }}, {{ forloop.index }} of {{ forloop.length }}">
+            <div class="focus-visual" data-scene="{{ slide.scene }}">
+              <span class="sr-only">{{ slide.description | escape }}</span>
+              {% if slide.video_labels %}
+                {% comment %}ManiSkill3 clips from RAAG/website/assets/ex: texture and position failures.{% endcomment %}
+                {% assign clip = '/assets/focus/' | append: slide.scene | relative_url %}
+                <video muted playsinline loop preload="none" poster="{{ clip }}.webp" src="{{ clip }}.mp4" aria-hidden="true"></video>
+                <div class="focus-legend" aria-hidden="true">
+                  {% for label in slide.video_labels %}<span>{{ label }}</span>{% endfor %}
+                </div>
+              {% else %}
+                {% include focus-scene.html scene=slide.scene %}
+              {% endif %}
+              <button type="button" class="focus-hold" aria-label="Pause demo and automatic paging"></button>
+            </div>
+            <div class="focus-copy">
+              <div class="focus-kicker">{{ direction.topic | capitalize }}{% if slide.illustration %} · Illustration{% endif %} <span>{{ forloop.index }} / {{ forloop.length }}</span></div>
+              <h3>{{ slide.title | escape }}</h3>
+              <p>{{ slide.text | escape }}</p>
+              <div class="focus-links">
+                {% for name in slide.projects %}
+                  {% assign work = site.publications | where: "project_name", name | first %}
+                  {% unless work %}{% continue %}{% endunless %}
+                  {% assign anchor = name | slugify | prepend: "#" %}
+                  {% if featured_publications contains work %}
+                    {% assign focus_url = anchor %}
+                    {% assign focus_arrow = "↓" %}
+                  {% else %}
+                    {% assign focus_url = '/publications/' | relative_url | append: anchor %}
+                    {% assign focus_arrow = "→" %}
+                  {% endif %}
+                  <a class="focus-card__work" href="{{ focus_url }}" title="{{ work.title | escape }}">
+                    {{ name }}{% if work.venue_short %} ({{ work.venue_short }}{{ work.date | date: "%y" }}){% endif %} <span aria-hidden="true">{{ focus_arrow }}</span>
+                  </a>
+                  {% if slide.projects.size == 1 and work.projecturl %}
+                    <a href="{{ work.projecturl }}" aria-label="{{ name }} project page">Project <span aria-hidden="true">↗</span></a>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    <span class="sr-only" aria-live="polite" aria-atomic="true"></span>
+  </div>
+</section>

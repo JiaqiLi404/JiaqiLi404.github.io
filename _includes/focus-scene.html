@@ -1,0 +1,12 @@
+<svg class="focus-art" viewBox="0 0 640 320" fill="none" aria-hidden="true" focusable="false">
+  {% case include.scene %}
+  {% when 'cloud' %}
+    {% include focus-scenes/cloud.svg %}
+  {% when 'transfer' %}
+    {% include focus-scenes/transfer.svg %}
+  {% when 'gap', 'motion', 'memory' %}
+    {% include focus-scenes/door.svg scene=include.scene %}
+  {% when 'bias', 'weighting' %}
+    {% include focus-scenes/action.svg scene=include.scene %}
+  {% endcase %}
+</svg>

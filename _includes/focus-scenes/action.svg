@@ -1,0 +1,57 @@
+<g transform="translate(18 19)">
+  <rect width="277" height="282" rx="9" fill="#2b4159"/>
+  <rect x="22" y="22" width="91" height="100" rx="4" fill="#738bb0"/>
+  <path d="M23 100l35-31 18 14 36-23v61H23Z" fill="#526b8a"/>
+  <circle cx="88" cy="47" r="11" fill="#ffdb99"/>
+  <path d="M68 20V122M22 66H113" stroke="#2b4159" stroke-width="6"/>
+  <path d="M0 209h277v64q0 9-9 9H9q-9 0-9-9Z" fill="#213245"/>
+  <use href="#scene-plant" transform="translate(42 199) scale(.79)"/>
+  <ellipse cx="160" cy="243" rx="94" ry="8" fill="#182635"/>
+  <path d="M107 205l-7 37m61-37 6 37" stroke="#d79b6f" stroke-width="7"/>
+  <path d="M96 137l5 65h66" stroke="#efab80" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M194 184l5 52" stroke="#a5acce" stroke-width="18"/>
+    <path d="M200 236l16 1" stroke="#f4e7da" stroke-width="13"/>
+    <g class="action-thigh">
+      <path d="M194 136v48" stroke="#b6bfe6" stroke-width="23"/>
+    </g>
+    <g class="action-torso">
+      <path d="M194 133V85" stroke="#7b86dc" stroke-width="34"/>
+      <path d="M194 68V56" stroke="#f8bd91" stroke-width="13"/>
+      <path d="M194 88l-9 27 18 21" stroke="#eca779" stroke-width="11"/>
+      <path d="M194 88l-9 27" stroke="#a5a9fa" stroke-width="16"/>
+      <circle cx="198" cy="49" r="19" fill="#ffcb9d"/>
+      <path d="M183 61c-19-24 8-50 35-23l-26 6-5 16Z" fill="#192537"/>
+      <circle cx="208" cy="49" r="2" fill="#192537"/>
+    </g>
+  </g>
+  <path d="M16 264H261" stroke="#54708a" stroke-width="4"/>
+  <path class="action-progress" d="M16 264H261" stroke="#bfbafc" stroke-width="4" pathLength="1"/>
+</g>
+{% if include.scene == 'bias' %}
+  <g class="art-label">
+    <text x="465" y="60" fill="#c6c2ff">Language prior</text>
+    <path d="M358 78h214a12 12 0 0 1 12 12v37a12 12 0 0 1-12 12H420l-22 15v-15h-40a12 12 0 0 1-12-12V90a12 12 0 0 1 12-12" fill="#303654"/>
+    <text x="465" y="118">“Stands up”</text>
+    <g class="action-answer">
+      <path d="M371 109h188" stroke="#ffad91" stroke-width="4"/>
+      <text x="465" y="210" fill="#a6e6c7">Video evidence</text>
+      <text x="465" y="257" font-size="35">Sits down</text>
+    </g>
+  </g>
+{% else %}
+  <g class="art-label">
+    <text x="467" y="50">Modality weights</text>
+    <text x="379" y="111" font-size="22" fill="#a6e6c7">Vision</text>
+    <text x="542" y="111" font-size="22" fill="#c6c2ff">Language</text>
+    <rect x="348" y="130" width="236" height="17" rx="6" fill="#9892fa"/>
+    <rect class="action-weight" x="348" y="130" width="197" height="17" rx="6" fill="#a6e6c7"/>
+    <g class="action-answer">
+      <text x="466" y="212" font-size="32">Sits down</text>
+      <path d="M348 252h236" stroke="#516074" stroke-width="8" stroke-linecap="round"/>
+      <path d="M410 252h83" stroke="#a6e6c7" stroke-width="10"/>
+      <path d="M410 238v28m83-28v28" stroke="#a6e6c7" stroke-width="3"/>
+      <text x="410" y="295" font-size="20">Start</text><text x="493" y="295" font-size="20">End</text>
+    </g>
+  </g>
+{% endif %}

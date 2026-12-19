@@ -10,6 +10,7 @@ redirect_from:
 
 {% include base_path %}
 <script src="{{ '/assets/js/home-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/research-focus.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <section class="home-hero" aria-labelledby="research-statement">
   <div class="home-hero__text">
@@ -18,16 +19,16 @@ redirect_from:
       <span class="home-hero__emphasis"><span class="home-hero__ink">Multimodal Models</span></span>
     </h1>
     <p class="home-hero__lead">
-      How can embodied AI agents and VLMs learn what matters for a task and use the right evidence to reason and act?
+      <span>How can embodied AI agents and VLMs learn what matters for a task and use the right evidence to reason and act?</span>
     </p>
     <div class="home-hero__actions">
       <a class="home-hero__work focus-card__work" href="#selected-publications">Selected work <span aria-hidden="true">&darr;</span></a>
       <nav class="evidence-nav" aria-label="Explore research directions">
         {% for direction in site.data.research %}
-          <a class="focus-card__work" href="#{{ direction.topic }}" title="{{ direction.demo | escape }}">
+          <a class="focus-card__work" href="#{{ direction.topic }}" title="{{ direction.title | escape }}">
             <span class="evidence-glyph evidence-glyph--{{ direction.topic }}" aria-hidden="true"></span>
             {{ direction.topic | capitalize }}<span class="sr-only"> demo</span>
-            <span class="focus-comparison__indicator" aria-hidden="true"></span>
+            <span class="evidence-nav__indicator" aria-hidden="true"></span>
           </a>
         {% endfor %}
       </nav>
@@ -38,23 +39,18 @@ redirect_from:
     <p class="home-hero__identity">{{ site.author.name }}</p>
     <p class="home-hero__affiliation">Computer Science PhD candidate<br>University of Warwick</p>
     <nav class="home-hero__contacts" aria-label="Profile links">
-      <a href="{{ site.author.cv | relative_url }}">CV (PDF) <span aria-hidden="true">&darr;</span></a>
-      <a href="{{ site.author.googlescholar }}">Google Scholar</a>
-      <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+      <a href="{{ site.author.cv | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i>CV (PDF)</a>
+      <a href="{{ site.author.googlescholar }}"><i class="fab fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+      <a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
       {% if site.author.email %}
-      <a href="mailto:{{ site.author.email }}">Email</a>
+      <a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
       {% endif %}
     </nav>
   </div>
 </section>
 
 {% assign featured_publications = site.publications | where: "show_on_homepage", true | sort: "order" | reverse | slice: 0, 5 %}
-<section class="home-card home-focus" aria-labelledby="research-focus">
-  <h2 id="research-focus">Research Focus</h2>
-  {% for direction in site.data.research %}
-    {% include focus-paper.html direction=direction %}
-  {% endfor %}
-</section>
+{% include focus-deck.html %}
 
 <section class="home-card home-publications" id="selected-publications">
   <div class="section-heading">
