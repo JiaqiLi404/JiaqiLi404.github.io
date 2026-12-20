@@ -28,7 +28,6 @@ redirect_from:
           <a class="focus-card__work" href="#{{ direction.topic }}" title="{{ direction.title | escape }}">
             <span class="evidence-glyph evidence-glyph--{{ direction.topic }}" aria-hidden="true"></span>
             {{ direction.topic | capitalize }}<span class="sr-only"> demo</span>
-            <span class="evidence-nav__indicator" aria-hidden="true"></span>
           </a>
         {% endfor %}
       </nav>
@@ -39,8 +38,8 @@ redirect_from:
     <p class="home-hero__identity">{{ site.author.name }}</p>
     <p class="home-hero__affiliation">Computer Science PhD candidate<br>University of Warwick</p>
     <nav class="home-hero__contacts" aria-label="Profile links">
-      <a href="{{ site.author.cv | relative_url }}"><i class="fas fa-file-pdf" aria-hidden="true"></i>CV (PDF)</a>
-      <a href="{{ site.author.googlescholar }}"><i class="fab fa-google-scholar" aria-hidden="true"></i>Google Scholar</a>
+      <a href="{{ site.author.cv | relative_url }}" aria-label="CV (PDF)"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>CV<span class="contact-detail"> (PDF)</span></span></a>
+      <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar"><i class="fab fa-google-scholar" aria-hidden="true"></i><span><span class="contact-detail">Google </span>Scholar</span></a>
       <a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
       {% if site.author.email %}
       <a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>

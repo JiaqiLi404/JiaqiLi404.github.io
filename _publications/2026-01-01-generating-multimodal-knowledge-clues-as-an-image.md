@@ -7,6 +7,7 @@ order: 1
 excerpt: "Generates multimodal knowledge clues as an image to strengthen image-sequence reasoning with assisted visual input."
 date: 2026-03-20
 venue: "IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)"
+venue_short: "TCSVT"
 publication_group: "Others"
 google_scholar_citation_id: "ru2ps-0AAAAJ:RHpTSmoSYBkC"
 authors: "Guanghui Ye, Huan Zhao, Yixian Shen, Jiaqi Li, Fengnan Li, Zhihua Jiang, Keqin Li"

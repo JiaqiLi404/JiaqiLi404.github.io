@@ -9,6 +9,7 @@ excerpt: "This paper proposes a new input paradigm for mmWave-based human pose e
 date: 2026-12-31
 venue: "Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT)"
 venue_short: "IMWUT"
+publication_group: "Others"
 google_scholar_citation_id: "ru2ps-0AAAAJ:TFP_iSt0sucC"
 authors: "Shuntian Zheng, Jiaqi Li, Guangming Wang, Minzhe Ni, Arnad Palit, Giovanni Montana, Yu Guan"
 paperurl: "https://arxiv.org/pdf/2512.23054"

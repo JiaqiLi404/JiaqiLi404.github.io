@@ -2,11 +2,12 @@
 layout: archive
 title: "Publications"
 permalink: /publications/
-author_profile: true
+author_profile: false
+archive_class: publications-archive
 ---
 
 {% if site.author.googlescholar %}
-  <p class="publications-intro">Selected papers and recent work. A full list is also available on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
+  <a class="publications-scholar" href="{{ site.author.googlescholar }}">Google Scholar <span aria-hidden="true">↗</span></a>
 {% endif %}
 
 {% assign sorted_publications = site.publications | sort: "order" | reverse %}

@@ -18,6 +18,35 @@
   let clock;
   let touch;
 
+  // The 920 × 400 ManiSkill clip holds both objects still until the grippers close.
+  // Follow the video's own frames so the guide also pauses, seeks and loops with it.
+  const overlay = stage.querySelector('.grasp-overlay');
+  if (overlay) {
+    const video = overlay.parentElement.querySelector('video');
+    const guide = overlay.querySelector('.grasp-guide');
+    const route = overlay.querySelector('.grasp-route');
+    const marker = overlay.querySelector('.grasp-match');
+    const length = route.getTotalLength();
+    const clamp = value => Math.max(0, Math.min(value, 1));
+    function drawGrasp(time) {
+      const opacity = clamp((4.8 - time) / 0.45);
+      guide.setAttribute('opacity', opacity);
+      if (!opacity) return;
+      const t = clamp((time - 1) / 1.9);
+      const progress = t * t * (3 - 2 * t);
+      const { x, y } = route.getPointAtLength(progress * length);
+      marker.setAttribute('transform', `translate(${x} ${y}) rotate(${9 + 30 * progress})`);
+    }
+    if (video.requestVideoFrameCallback) {
+      video.requestVideoFrameCallback(function frame(_, { mediaTime }) {
+        drawGrasp(mediaTime);
+        video.requestVideoFrameCallback(frame);
+      });
+    } else {
+      video.addEventListener('timeupdate', () => drawGrasp(video.currentTime));
+    }
+  }
+
   function syncPlayback() {
     const playing = onscreen && !document.hidden && !held;
     const slide = slides[current];

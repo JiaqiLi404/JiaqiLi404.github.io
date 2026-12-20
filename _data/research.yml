@@ -22,10 +22,10 @@
       label: RAAG
       title: Generalizing to unseen objects
       text: >-
-        RAAG retrieves the gripper–object geometry of a successful demonstration from memory.
-        A VLA can then transfer a grasp from a pipe to a similarly shaped plant pot it has never seen, without retraining.
-      illustration: true
-      description: A schematic shows the gripper’s contact points on a pipe. The robot adapts the same alignment to lift an unseen plant pot with a similar shape.
+        RAAG retrieves the geometry of a successful pipe grasp from memory. The VLA uses the same
+        relative gripper position and angle to pick up a similarly shaped, unseen pot without retraining.
+      video_labels: [Unseen plant pot, Stored pipe grasp]
+      description: Yellow markers illustrate the grasp moving from the pipe on the right to the pot on the left. The gripper adapts to the pot’s orientation before lifting it.
       projects: [RAAG]
 
 - topic: motion

@@ -37,19 +37,22 @@
             <div class="focus-visual" data-scene="{{ slide.scene }}">
               <span class="sr-only">{{ slide.description | escape }}</span>
               {% if slide.video_labels %}
-                {% comment %}ManiSkill3 clips from RAAG/website/assets/ex: texture and position failures.{% endcomment %}
+                {% comment %}Paired ManiSkill3 clips from the RAAG project.{% endcomment %}
                 {% assign clip = '/assets/focus/' | append: slide.scene | relative_url %}
                 <video muted playsinline loop preload="none" poster="{{ clip }}.webp" src="{{ clip }}.mp4" aria-hidden="true"></video>
                 <div class="focus-legend" aria-hidden="true">
                   {% for label in slide.video_labels %}<span>{{ label }}</span>{% endfor %}
                 </div>
+                {% if slide.scene == 'transfer' %}
+                  {% include focus-scenes/transfer.svg %}
+                {% endif %}
               {% else %}
                 {% include focus-scene.html scene=slide.scene %}
               {% endif %}
               <button type="button" class="focus-hold" aria-label="Pause demo and automatic paging"></button>
             </div>
             <div class="focus-copy">
-              <div class="focus-kicker">{{ direction.topic | capitalize }}{% if slide.illustration %} · Illustration{% endif %} <span>{{ forloop.index }} / {{ forloop.length }}</span></div>
+              <div class="focus-kicker">{{ direction.topic | capitalize }} <span>{{ forloop.index }} / {{ forloop.length }}</span></div>
               <h3>{{ slide.title | escape }}</h3>
               <p>{{ slide.text | escape }}</p>
               <div class="focus-links">

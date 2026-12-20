@@ -8,7 +8,7 @@ excerpt: "We separate body reflections from radar clutter, then combine body sha
 date: 2027-01-01
 venue: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
 venue_short: "WACV"
-publication_group: "WACV"
+publication_group: "Others"
 accepted: true
 authors: "Hoang Hai Pham, Shuntian Zheng, Jiaqi Li, Yu Guan"
 google_scholar_citation_id: "ru2ps-0AAAAJ:j3f4tGmQtD8C"

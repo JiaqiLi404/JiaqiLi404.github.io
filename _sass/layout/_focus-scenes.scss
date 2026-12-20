@@ -26,7 +26,6 @@
 
 .focus-slide[data-started] .focus-art {
     @each $part in cloud-pattern, cloud-scan, cloud-grip, cloud-jaw, cloud-points,
-        grasp-source, grasp-match, grasp-arrow, grasp-target, grasp-align, grasp-lift,
         door-prune, door-lost, door-trace, door-time,
         memory-frame, memory-tokens, memory-fill, memory-recall,
         action-thigh, action-torso, action-progress, action-answer, action-weight {
@@ -65,37 +64,6 @@
 @keyframes cloud-points {
     0%, 52%, 83%, 100% { transform: none; }
     65%, 72% { transform: translateY(-46px); }
-}
-
-@keyframes grasp-source {
-    0%, 100% { transform: translateY(-88px) scaleX(1.23); }
-    15%, 88% { transform: none; }
-}
-
-@keyframes grasp-match {
-    0%, 13%, 98%, 100% { opacity: 0; }
-    20%, 89% { opacity: 1; }
-}
-
-@keyframes grasp-arrow {
-    0%, 20% { opacity: 0; transform: translateX(-28px); }
-    38%, 88% { opacity: 1; transform: none; }
-    98%, 100% { opacity: 0; }
-}
-
-@keyframes grasp-align {
-    0%, 36%, 98%, 100% { opacity: 0; }
-    43%, 89% { opacity: 1; }
-}
-
-@keyframes grasp-target {
-    0%, 40%, 100% { transform: translateY(-115px) scaleX(1.25); }
-    59%, 89% { transform: none; }
-}
-
-@keyframes grasp-lift {
-    0%, 60%, 89%, 100% { transform: none; }
-    70%, 80% { transform: translateY(-44px); }
 }
 
 @keyframes door-prune {
