@@ -3,14 +3,13 @@
   slides:
     - scene: failures
       label: Challenge
-      title: Why robot grasps fail in new scenes
+      title: Robustness is a key challenge for VLAs
       text: >-
-        A robot that relies on visual shortcuts can miss a familiar object when the surface
-        changes. Our method transfers the gripper’s alignment from a successful grasp,
-        leaving the robot free to find a new path.
+        When training data covers too few scenes, VLAs can learn visual shortcuts.
+        A model may rely on the table’s texture or an object’s usual position to decide
+        where to grasp. Even a small change to either can make the robot miss.
       video_labels: [New texture, New position]
       description: OpenVLA-OFT pushes the can away on a new surface and moves to the plate empty-handed when the pipe is in an unfamiliar position.
-      projects: [RAAG]
     - scene: cloud
       label: Motivation
       title: We use geometry to generalize

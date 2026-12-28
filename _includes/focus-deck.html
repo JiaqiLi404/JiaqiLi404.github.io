@@ -55,6 +55,7 @@
             <div class="focus-copy">
               <h3>{{ slide.title | escape }}</h3>
               <p>{{ slide.text | escape }}</p>
+              {% if slide.projects.size > 0 %}
               <div class="focus-links">
                 {% for name in slide.projects %}
                   {% assign work = site.publications | where: "project_name", name | first %}
@@ -75,6 +76,7 @@
                   {% endif %}
                 {% endfor %}
               </div>
+              {% endif %}
             </div>
           </article>
         {% endfor %}

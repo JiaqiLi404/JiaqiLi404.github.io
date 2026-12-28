@@ -3,6 +3,9 @@ permalink: /
 title: ""
 excerpt: "Jiaqi Li studies how 3D geometry helps robots grasp unfamiliar objects and how motion cues help vision-language models locate actions in video."
 author_profile: false
+# Static fallback for the live Scholar counts (2026-12-28).
+paper_count: 16
+first_author_count: 5
 redirect_from:
   - /about/
   - /about.html
@@ -70,11 +73,12 @@ redirect_from:
     <h2>About</h2>
     <p>
       I am a PhD candidate in Computer Science at the <strong>University of Warwick</strong>, supervised by Prof. Yu Guan.
-      My current work explores how multimodal models can guide autonomous medical robots.
+      I study how embodied AI can <strong>generalize to new tasks and environments</strong> so robots can reliably help people in everyday life.
     </p>
     <p>
-      I gave a guest lecture on <a href="{{ '/teaching/guest-lecture-video-forensics-and-compression/' | relative_url }}">video forensics and compression</a>
-      (CS355) and an invited talk on <a href="{{ '/teaching/invited-talk-human-pose-estimation/' | relative_url }}">human pose estimation</a> (CS345).
+      I have authored <strong><span data-paper-count>{{ page.paper_count }}</span> papers</strong>,
+      <strong><span id="first_author_papers">{{ page.first_author_count }}</span> as first author</strong>.
+      My work has been accepted at venues including ACL, ICLR, ECCV, and ICML.
     </p>
   </section>
 
@@ -86,7 +90,7 @@ redirect_from:
         <span class="glance-label">Total Citations</span>
       </div>
       <div class="glance-metric">
-        <span class="glance-num"><span id="total_papers">&mdash;</span></span>
+        <span class="glance-num"><span id="total_papers" data-paper-count>{{ page.paper_count }}</span></span>
         <span class="glance-label">Total Papers</span>
       </div>
     </div>

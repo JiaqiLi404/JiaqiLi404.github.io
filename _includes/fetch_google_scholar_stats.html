@@ -153,18 +153,24 @@
           totalCitElement.textContent = totalCitation;
         }
 
-        var totalPapersElement = document.getElementById("total_papers");
-        if (totalPapersElement) {
-          var uniqueTitles = {};
-          Object.keys(publications).forEach(function (key) {
-            var normalized = normalizeTitle((publications[key] || {}).title);
-            if (normalized) {
-              uniqueTitles[normalized] = true;
-            }
+        var paperCounts = document.querySelectorAll("[data-paper-count]");
+        var titles = Object.keys(titleIndex);
+        if (paperCounts.length && titles.length) {
+          var authorName = normalizeTitle({{ site.author.name | jsonify }});
+          var shortName = authorName.charAt(0) + " " + authorName.split(" ").pop();
+          var firstAuthors = titles.map(function (title) {
+            var authors = titleIndex[title].authors || "";
+            return normalizeTitle(authors.split(",")[0]);
           });
-          var paperCount = Object.keys(uniqueTitles).length;
-          if (paperCount > 0) {
-            totalPapersElement.textContent = paperCount;
+          /* Keep the verified pair if Scholar returns incomplete author lists. */
+          if (firstAuthors.every(Boolean)) {
+            var firstAuthorCount = firstAuthors.filter(function (name) {
+              return name === authorName || name === shortName;
+            }).length;
+            paperCounts.forEach(function (element) {
+              element.textContent = titles.length;
+            });
+            document.getElementById("first_author_papers").textContent = firstAuthorCount;
           }
         }
 
