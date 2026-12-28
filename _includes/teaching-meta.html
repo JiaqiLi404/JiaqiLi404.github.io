@@ -1,0 +1,6 @@
+{% if include.talk.course %}{{ include.talk.course | escape }} &middot; {% endif %}
+{{ include.talk.venue | escape }}
+{% if include.talk.location and include.talk.course == nil %}
+  &middot; {{ include.talk.location | escape }}
+{% endif %}
+&middot; <time datetime="{{ include.talk.date | date: '%Y-%m' }}">{{ include.talk.date | date: "%B %Y" }}</time>

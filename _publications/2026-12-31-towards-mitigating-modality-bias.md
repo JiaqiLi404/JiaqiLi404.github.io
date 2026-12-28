@@ -16,7 +16,7 @@ paperurl: "https://arxiv.org/pdf/2601.21078"
 codeurl: "https://github.com/JiaqiLi404/ActionVLM"
 authors: "Jiaqi Li, Guangming Wang, Shuntian Zheng, Minzhe Ni, Xiaoman Lu, Guanghui Ye, Yu Guan"
 highlight: "Oral, Top 1% Overall Assessment"
-homepage_summary: "ActionVLM reduces language bias by estimating how much language adds to the visual evidence for an action."
+homepage_summary: "ActionVLM adjusts the weight of language based on what it adds to visual evidence, helping models locate actions without guessing from words alone."
 citation: 'Li, J., Wang, G., Zheng, S., et al. (2026). &quot;Towards Mitigating Modality Bias in Vision-Language Models for Temporal Action Localization.&quot; <i>Association for Computational Linguistics (ACL)</i>.'
 ---
 

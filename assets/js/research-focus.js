@@ -5,6 +5,7 @@
   const deck = section.querySelector('.focus-deck');
   const stage = deck.querySelector('.focus-stage');
   const topics = [...section.querySelectorAll('.focus-topic__name')];
+  const shortcuts = document.querySelectorAll('.evidence-nav button');
   const slides = [...stage.querySelectorAll('.focus-slide')];
   const steps = [...section.querySelectorAll('.focus-steps button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,6 +86,7 @@
     const topic = slide.dataset.topic;
     section.dataset.topic = topic;
     for (const button of topics) button.setAttribute('aria-pressed', button.parentElement.dataset.topic === topic);
+    for (const button of shortcuts) button.setAttribute('aria-pressed', button.dataset.topic === topic);
     slides.forEach((item, i) => {
       item.inert = i !== index;
       item.classList.toggle('is-current', i === index);
@@ -127,11 +129,7 @@
 
   steps.forEach((step, index) => step.addEventListener('click', () => show(index)));
   for (const button of topics) button.addEventListener('click', () => openTopic(button.parentElement.dataset.topic));
-  for (const link of document.querySelectorAll('.evidence-nav a')) {
-    link.addEventListener('click', event => {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) openTopic(link.hash.slice(1));
-    });
-  }
+  for (const button of shortcuts) button.addEventListener('click', () => openTopic(button.dataset.topic));
   window.addEventListener('hashchange', () => openTopic(location.hash.slice(1)));
   previous.addEventListener('click', () => show(current - 1, -1));
   next.addEventListener('click', () => show(current + 1, 1));

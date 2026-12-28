@@ -1,5 +1,5 @@
 ---
-title: "Guest Lecture: Video Forensics and Video Compression"
+title: "Guest Lecture: Video Forensics & Video Compression"
 collection: teaching
 type: "Guest lecture"
 course: "CS355 Digital Forensics"

@@ -6,7 +6,7 @@ permalink: /publication/keeping-the-evidence-chain/
 order: 8
 show_on_homepage: true
 project_name: "SemVID"
-homepage_summary: "SemVID speeds up video search by cutting repetitive visual tokens while preserving the clues that mark where an event begins and ends."
+homepage_summary: "SemVID keeps the motion cues that mark when an action starts and ends. With just 12.5% of the visual tokens, it retains up to 95.4% of the original localization score."
 excerpt: "SemVID is a training-free VTG token pruning framework that preserves both boundary-critical evidence and cross-frame reasoning."
 date: 2026-12-31
 venue: "European Conference on Computer Vision (ECCV)"

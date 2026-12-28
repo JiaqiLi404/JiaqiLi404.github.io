@@ -8,7 +8,9 @@ redirect_from:
   - /resume
 ---
 
-<a class="cv-download" href="{{ site.author.cv | relative_url }}">Download CV (PDF) <span aria-hidden="true">&darr;</span></a>
+{% include research-topics.html %}
+
+<a class="cv-download" href="{{ site.author.cv | relative_url }}?v={{ site.time | date: '%s' }}">Download CV (PDF) <span aria-hidden="true">&darr;</span></a>
 
 ## Education
 
@@ -20,13 +22,6 @@ redirect_from:
 * **Zhejiang University of Technology**, Hangzhou, China  
   BSc in Information and Computing Science, 2018 - 2022  
   Minor: Computer Science and Technology
-
-## Research Interests
-
-* Generalized and Geometric-Centric Embodied AI
-* Trustworthy and Efficient Vision-Language Models
-* Trustworthy Multimodal Learning
-{: .cv-interests }
 
 ## Research Experience
 
@@ -42,10 +37,11 @@ redirect_from:
 
 ## Teaching & Talk
 
+{% assign talks = site.teaching | sort: "date" | reverse %}
 <ul>
-{% for talk in site.teaching reversed %}
+{% for talk in talks %}
   <li><strong><a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a></strong><br>
-    {{ talk.course | escape }}, {{ talk.venue | escape }}, {{ talk.date | date: "%B %Y" }}</li>
+    {% include teaching-meta.html talk=talk %}</li>
 {% endfor %}
 </ul>
 
@@ -75,7 +71,9 @@ redirect_from:
 * A Remote Ischemic Preconditioning Training System and Method. Patent No. CN107512239A. Co-inventor.
 * A Passenger Seat Belt Status Monitoring System. Patent No. CN108461158A.
 
-## Projects
+## Projects & Funding
 
-* **Automatic Pine Wood Nematode Monitoring**, 2022–2023<br>
-  I contributed to a project with the Forestry Department of Wuyi County, China, that used UAVs, spectral remote sensing, and neural networks to monitor pine wood nematodes. The project secured RMB 3 million in investment.
+* **Autonomous Medical Robots Using Advanced Multimodal Foundation Models**, Dec 2026 – Jun 2027<br>
+  Selected Researcher, Anthropic AI for Science Program (US$2,500 in Claude usage credits)
+* **UAV-Based Pine Wood Nematode Monitoring**, Feb 2022 – Sep 2023<br>
+  Internship with a research lab at Zhejiang University of Technology and the Forestry Department of Wuyi County, China. Project funding: RMB 3 million.

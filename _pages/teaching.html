@@ -5,8 +5,11 @@ permalink: /teaching/
 author_profile: true
 ---
 
+{% include research-topics.html %}
+
+{% assign talks = site.teaching | sort: "date" | reverse %}
 <div class="teaching-list">
-  {% for post in site.teaching reversed %}
+  {% for post in talks %}
     {% include archive-single.html %}
   {% endfor %}
 </div>

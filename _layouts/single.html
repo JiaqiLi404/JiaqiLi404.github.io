@@ -38,7 +38,7 @@ layout: default
         {% endif %}
         
         {% if page.collection == 'teaching' %}
-          <p>{{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | date: "%B %Y" }}</p>
+          <p>{% include teaching-meta.html talk=page %}</p>
         {% elsif page.venue and page.date %}
           <p>
             {% if page.venue == "Under review" %}

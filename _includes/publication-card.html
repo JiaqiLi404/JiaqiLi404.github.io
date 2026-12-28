@@ -29,7 +29,7 @@
   <div class="publication-card__body">
     <div class="publication-card__meta">
       {% if venue %}
-        <span class="venue-badge{{ venue_class }}" title="{{ paper.venue | escape }}">{{ venue | escape }}{% if paper.date %} {{ paper.date | date: "%Y" }}{% endif %}</span>
+        <span class="venue-badge{{ venue_class }}" title="{{ paper.venue | escape }}"><span>{{ venue | escape }}</span>{% if paper.date %} <span class="venue-badge__year">{{ paper.date | date: "%Y" }}</span>{% endif %}</span>
       {% endif %}
       {% include publication-highlight.html highlight=paper.highlight %}
     </div>

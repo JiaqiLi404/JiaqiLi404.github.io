@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: ""
-excerpt: "Jiaqi Li studies how embodied AI agents and vision-language models learn what matters for a task and use the right evidence to reason and act."
+excerpt: "Jiaqi Li studies how 3D geometry helps robots grasp unfamiliar objects and how motion cues help vision-language models locate actions in video."
 author_profile: false
 redirect_from:
   - /about/
@@ -10,35 +10,37 @@ redirect_from:
 
 {% include base_path %}
 <script src="{{ '/assets/js/home-motion.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script src="{{ '/assets/js/grasp-study.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 <script src="{{ '/assets/js/research-focus.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
 
 <section class="home-hero" aria-labelledby="research-statement">
+  <canvas class="grasp-study" width="480" height="430" aria-hidden="true"></canvas>
   <div class="home-hero__text">
     <h1 class="home-hero__title" id="research-statement">
       <span>Generalized, Trustworthy, and Efficient</span>
       <span class="home-hero__emphasis"><span class="home-hero__ink">Multimodal Models</span></span>
     </h1>
     <p class="home-hero__lead">
-      <span>How can embodied AI agents and VLMs learn what matters for a task and use the right evidence to reason and act?</span>
+      <span>I use 3D geometry to transfer robot grasps to new objects and motion cues to locate actions with fewer video tokens.</span>
     </p>
     <div class="home-hero__actions">
       <a class="home-hero__work focus-card__work" href="#selected-publications">Selected work <span aria-hidden="true">&darr;</span></a>
-      <nav class="evidence-nav" aria-label="Explore research directions">
+      <div class="evidence-nav" role="group" aria-label="Show research demo">
         {% for direction in site.data.research %}
-          <a class="focus-card__work" href="#{{ direction.topic }}" title="{{ direction.title | escape }}">
+          <button type="button" data-topic="{{ direction.topic }}" aria-pressed="{{ forloop.first }}" aria-controls="focus-stage" title="{{ direction.title | escape }}">
             <span class="evidence-glyph evidence-glyph--{{ direction.topic }}" aria-hidden="true"></span>
             {{ direction.topic | capitalize }}<span class="sr-only"> demo</span>
-          </a>
+          </button>
         {% endfor %}
-      </nav>
+      </div>
     </div>
   </div>
   <div class="home-hero__profile">
     <img class="home-hero__portrait" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="Portrait of Jiaqi Li" width="160" height="160" />
     <p class="home-hero__identity">{{ site.author.name }}</p>
-    <p class="home-hero__affiliation">Computer Science PhD candidate<br>University of Warwick</p>
+    <p class="home-hero__affiliation">Computer Science PhD&nbsp;candidate<span aria-hidden="true"> · </span><span>University of Warwick</span></p>
     <nav class="home-hero__contacts" aria-label="Profile links">
-      <a href="{{ site.author.cv | relative_url }}" aria-label="CV (PDF)"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>CV<span class="contact-detail"> (PDF)</span></span></a>
+      <a href="{{ site.author.cv | relative_url }}?v={{ site.time | date: '%s' }}" aria-label="CV (PDF)"><i class="fas fa-file-pdf" aria-hidden="true"></i><span>CV<span class="contact-detail"> (PDF)</span></span></a>
       <a href="{{ site.author.googlescholar }}" aria-label="Google Scholar"><i class="fab fa-google-scholar" aria-hidden="true"></i><span><span class="contact-detail">Google </span>Scholar</span></a>
       <a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
       {% if site.author.email %}
@@ -68,8 +70,11 @@ redirect_from:
     <h2>About</h2>
     <p>
       I am a PhD candidate in Computer Science at the <strong>University of Warwick</strong>, supervised by Prof. Yu Guan.
-      Previously, I completed an MSc in Computer Science at <strong>The University of Hong Kong</strong> and a BSc in
-      Information and Computing Science, with a minor in Computer Science and Technology.
+      My current work explores how multimodal models can guide autonomous medical robots.
+    </p>
+    <p>
+      I gave a guest lecture on <a href="{{ '/teaching/guest-lecture-video-forensics-and-compression/' | relative_url }}">video forensics and compression</a>
+      (CS355) and an invited talk on <a href="{{ '/teaching/invited-talk-human-pose-estimation/' | relative_url }}">human pose estimation</a> (CS345).
     </p>
   </section>
 
@@ -88,7 +93,7 @@ redirect_from:
     <div class="glance-block">
       <span class="glance-label">Research Exchange</span>
       <ul class="glance-list">
-        <li><strong>Shanghai Jiao Tong University</strong><span>2027</span></li>
+        <li><strong>Shanghai Jiao Tong University</strong><span>2027 (expected)</span></li>
       </ul>
     </div>
     <div class="glance-block">

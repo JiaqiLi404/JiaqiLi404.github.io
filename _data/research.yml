@@ -3,10 +3,11 @@
   slides:
     - scene: failures
       label: Challenge
-      title: VLAs struggle to generalize
+      title: Why robot grasps fail in new scenes
       text: >-
-        A new texture or object position can expose a VLA’s reliance on visual shortcuts.
-        In our ManiSkill3 tests under unfamiliar conditions, OpenVLA-OFT failed about three in four trials.
+        A robot that relies on visual shortcuts can miss a familiar object when the surface
+        changes. Our method transfers the gripper’s alignment from a successful grasp,
+        leaving the robot free to find a new path.
       video_labels: [New texture, New position]
       description: OpenVLA-OFT pushes the can away on a new surface and moves to the plate empty-handed when the pipe is in an unfamiliar position.
       projects: [RAAG]
@@ -20,7 +21,7 @@
       projects: [RAAG]
     - scene: transfer
       label: RAAG
-      title: Generalizing to unseen objects
+      title: From a pipe to an unseen pot
       text: >-
         RAAG retrieves the geometry of a successful pipe grasp from memory. The VLA uses the same
         relative gripper position and angle to pick up a similarly shaped, unseen pot without retraining.
@@ -35,8 +36,8 @@
       label: Challenge
       title: Pruning can hide subtle motion cues
       text: >-
-        A single video can generate thousands of tokens. Keeping only the most visually striking ones
-        can erase small changes between frames that reveal what moved, when and for how long.
+        A video can generate thousands of tokens. Pruning by appearance alone can erase the
+        instant an action starts. We keep the motion cues that tell the model when it happened.
       description: Five frames show a door opening. Keeping only the first and last leaves a twelve-second gap.
       projects: [SemVID, TEC]
     - scene: motion
@@ -63,8 +64,9 @@
       label: Challenge
       title: When words override the video
       text: >-
-        A VLM can predict what sounds likely instead of what happened.
-        Sitting down and standing up involve the same person and chair. Only the direction of motion tells them apart.
+        A model can guess from the wording of a question and miss what happened on screen.
+        Here, the same person and chair appear in both answers. The direction of motion
+        distinguishes sitting down from standing up.
       description: A person sits in a chair, contradicting the language-based prediction that they stand up.
       projects: [ActionVLM]
     - scene: weighting
