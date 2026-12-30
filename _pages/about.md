@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: ""
-excerpt: "Jiaqi Li studies how 3D geometry helps robots grasp unfamiliar objects and how motion cues help vision-language models locate actions in video."
+excerpt: "Jiaqi Li studies how embodied AI agents and vision-language models learn what matters for a task and use the right evidence to reason and act."
 author_profile: false
 # Static fallback for the live Scholar counts (2026-12-28).
 paper_count: 16
@@ -24,7 +24,7 @@ redirect_from:
       <span class="home-hero__emphasis"><span class="home-hero__ink">Multimodal Models</span></span>
     </h1>
     <p class="home-hero__lead">
-      <span>I use 3D geometry to transfer robot grasps to new objects and motion cues to locate actions with fewer video tokens.</span>
+      <span>How can embodied AI agents and VLMs learn what matters for a task and use the right evidence to reason and act?</span>
     </p>
     <div class="home-hero__actions">
       <a class="home-hero__work focus-card__work" href="#selected-publications">Selected work <span aria-hidden="true">&darr;</span></a>
